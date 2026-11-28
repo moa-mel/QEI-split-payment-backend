@@ -1,4 +1,4 @@
-import { Body, Controller, Post } from '@nestjs/common';
+import { Body, Controller, Get, Param, Post } from '@nestjs/common';
 import { IsString, Matches } from 'class-validator';
 import { TransactionsService } from './transactions.service';
 
@@ -10,6 +10,13 @@ class RecordTransactionDto {
 }
 @Controller('transactions')
 export class TransactionsController {
-  constructor(private service: TransactionsService) {}
-  @Post('record') record(@Body() dto: RecordTransactionDto) { return this.service.record(dto); }
+  constructor(private service: TransactionsService) { }
+  @Post('record') record(@Body() dto: RecordTransactionDto) {
+    return this.service.record(dto);
+  }
+
+  @Get('business/:businessId')
+  listForBusiness(@Param('businessId') businessId: string) {
+    return this.service.listForBusiness(businessId);
+  }
 }
