@@ -1,0 +1,69 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Business {
+  id          String      @id @default(cuid())
+  name        String
+  ownerWallet String      @unique
+  createdAt   DateTime    @default(now())
+  recipients  Recipient[]
+  splitGroups SplitGroup[]
+  paymentLinks PaymentLink[]
+}
+
+model Recipient {
+  id          String   @id @default(cuid())
+  businessId  String
+  business    Business @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  name        String
+  wallet      String
+  email       String?
+  createdAt   DateTime @default(now())
+  @@unique([businessId, wallet])
+}
+
+model SplitGroup {
+  id             String   @id @default(cuid())
+  businessId     String
+  business       Business @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  onChainGroupId String
+  name           String
+  tokenAddress   String
+  splitType      String
+  txHash         String
+  createdAt      DateTime @default(now())
+  paymentLinks   PaymentLink[]
+  @@unique([businessId, onChainGroupId])
+}
+
+model PaymentLink {
+  id             String   @id @default(cuid())
+  slug           String   @unique
+  businessId     String
+  business       Business @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  splitGroupId   String
+  splitGroup     SplitGroup @relation(fields: [splitGroupId], references: [id], onDelete: Restrict)
+  title          String
+  amount         String
+  tokenAddress   String
+  active         Boolean  @default(true)
+  createdAt      DateTime @default(now())
+  transactions   PaymentTransaction[]
+}
+
+model PaymentTransaction {
+  id             String   @id @default(cuid())
+  paymentLinkId  String
+  paymentLink    PaymentLink @relation(fields: [paymentLinkId], references: [id], onDelete: Cascade)
+  txHash         String   @unique
+  payerWallet    String
+  amount         String
+  status         String   @default("CONFIRMED")
+  chainId        Int      @default(1983)
+  createdAt      DateTime @default(now())
+}
