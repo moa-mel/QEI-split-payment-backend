@@ -10,7 +10,19 @@ class CreatePaymentLinkDto {
 }
 @Controller()
 export class PaymentLinksController {
-  constructor(private service: PaymentLinksService) {}
-  @Post('businesses/:businessId/payment-links') create(@Param('businessId') id: string, @Body() dto: CreatePaymentLinkDto) { return this.service.create(id, dto); }
-  @Get('payment-links/:slug') get(@Param('slug') slug: string) { return this.service.get(slug); }
+  constructor(private service: PaymentLinksService) { }
+  @Post('businesses/:businessId/payment-links')
+  create(@Param('businessId') id: string, @Body() dto: CreatePaymentLinkDto) {
+    return this.service.create(id, dto);
+  }
+
+  @Get('payment-links/:slug')
+  get(@Param('slug') slug: string) {
+    return this.service.get(slug);
+  }
+
+  @Get('businesses/:businessId/payment-links')
+  list(@Param('businessId') id: string) {
+    return this.service.list(id);
+  }
 }
