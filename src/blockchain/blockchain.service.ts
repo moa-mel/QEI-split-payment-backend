@@ -1,7 +1,7 @@
 import { Injectable, BadRequestException, NotFoundException } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { ethers } from 'ethers';
-import splitAbi from '../../../shared/split-payment.abi.json';
+import splitAbi from "../shared/split-payment.abi.json"
 
 @Injectable()
 export class BlockchainService {
